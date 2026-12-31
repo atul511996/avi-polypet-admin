@@ -1,0 +1,7 @@
+node_modules/
+.env
+uploads/products/*
+!uploads/products/.gitkeep
+!uploads/products/demo-*.jpg
+data/*.corrupt.json
+*.log

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CAT001",
+    "name": "Round PET Jars",
+    "slug": "round-pet-jars",
+    "description": "Transparent round PET jars for food storage and retail packaging.",
+    "image": "/uploads/products/demo-round-pet-jar.jpg"
+  },
+  {
+    "id": "CAT002",
+    "name": "Square PET Jars",
+    "slug": "square-pet-jars",
+    "description": "Space-efficient square PET jars for dry foods and confectionery.",
+    "image": "/uploads/products/demo-square-pet-jar.jpg"
+  },
+  {
+    "id": "CAT003",
+    "name": "Rectangular PET Jars",
+    "slug": "rectangular-pet-jars",
+    "description": "Rectangular PET jars designed for organised shelf display.",
+    "image": "/uploads/products/demo-rectangular-pet-jar.jpg"
+  },
+  {
+    "id": "CAT004",
+    "name": "Hexagonal PET Jars",
+    "slug": "hexagonal-pet-jars",
+    "description": "Hexagonal PET jars suited to honey, pickles, and premium foods.",
+    "image": "/uploads/products/demo-hexagonal-pet-jar.jpg"
+  },
+  {
+    "id": "CAT005",
+    "name": "Octagonal PET Jars",
+    "slug": "octagonal-pet-jars",
+    "description": "Octagonal PET jars with a distinctive retail presentation.",
+    "image": "/uploads/products/demo-octagonal-pet-jar.jpg"
+  },
+  {
+    "id": "CAT006",
+    "name": "PET Bottles",
+    "slug": "pet-bottles",
+    "description": "Clear PET bottles for beverages, oils, and liquid food products.",
+    "image": "/uploads/products/demo-pet-bottles.jpg"
+  }
+]

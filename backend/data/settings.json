@@ -1,0 +1,37 @@
+{
+  "companyName": "AVI Polypet Private Limited",
+  "shortName": "AVI Polypet",
+  "businessType": "PET Jar and Bottle Manufacturer & Wholesaler",
+  "tagline": "Premium PET Packaging Solutions for Every Business",
+  "location": "Patna, Bihar, India",
+  "cin": "U26990BR2022PTC060840",
+  "incorporated": "30 November 2022",
+  "directors": [
+    "Priyadarshani Alok",
+    "Alok Kumar Sinha"
+  ],
+  "logo": "/images/logo.png",
+  "directorProfiles": [
+    {
+      "name": "Priyadarshani Alok",
+      "role": "Director",
+      "photo": "/images/directors/priyadarshani-alok.jpg"
+    },
+    {
+      "name": "Alok Kumar Sinha",
+      "role": "Director",
+      "photo": "/images/directors/alok-kumar-sinha.jpg"
+    }
+  ],
+  "phone": "082100 35866",
+  "phoneRaw": "8210035866",
+  "whatsapp": "8210035866",
+  "email": "avipolypetpatna@gmail.com",
+  "alternateEmail": "avipolypet@gmail.com",
+  "address": "Girls Hostel, R.P.G Colony, Behind Krishna Niketan, Jakariyapur, Patna, Bihar – 800007",
+  "businessHours": "Monday to Sunday, 9:00 AM to 9:00 PM",
+  "mapQuery": "Girls Hostel, R.P.G Colony, Behind Krishna Niketan, Jakariyapur, Patna, Bihar 800007",
+  "seoTitle": "AVI Polypet Private Limited | PET Jar & Bottle Manufacturer in Patna",
+  "seoDescription": "AVI Polypet Private Limited manufactures and wholesales PET jars and bottles for food packaging in Patna, Bihar.",
+  "demoNotice": "Product photographs, prices, and ratings on this website are demonstration data for catalog presentation. They are not actual AVI Polypet product photographs or verified customer reviews."
+}
