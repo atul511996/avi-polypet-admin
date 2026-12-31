@@ -4,11 +4,15 @@ const { store } = require('../utils/store');
 const { sanitizeText, httpError } = require('../utils/helpers');
 const asyncHandler = require('../utils/asyncHandler');
 
-function cookieOptions() {
+function cookieOptions(req) {
+  const forwarded = String(req.headers['x-forwarded-proto'] || '')
+    .split(',')[0]
+    .trim();
+  const isHttps = req.secure || forwarded === 'https';
   return {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: isHttps,
     maxAge: 8 * 60 * 60 * 1000,
     path: '/',
   };
@@ -40,7 +44,7 @@ const login = asyncHandler(async (req, res) => {
     { expiresIn: process.env.JWT_EXPIRES_IN || '8h' }
   );
 
-  res.cookie(process.env.COOKIE_NAME || 'avi_admin_token', token, cookieOptions());
+  res.cookie(process.env.COOKIE_NAME || 'avi_admin_token', token, cookieOptions(req));
   res.json({
     success: true,
     message: 'Login successful',
@@ -48,13 +52,9 @@ const login = asyncHandler(async (req, res) => {
   });
 });
 
-const logout = asyncHandler(async (_req, res) => {
-  res.clearCookie(process.env.COOKIE_NAME || 'avi_admin_token', {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
-  });
+const logout = asyncHandler(async (req, res) => {
+  const { maxAge, ...clearOptions } = cookieOptions(req);
+  res.clearCookie(process.env.COOKIE_NAME || 'avi_admin_token', clearOptions);
   res.json({ success: true, message: 'Logged out' });
 });
 

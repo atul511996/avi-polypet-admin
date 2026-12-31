@@ -145,7 +145,7 @@ Set these production environment variables:
 
 - `NODE_ENV=production`
 - `JWT_SECRET` – long random value
-- `FRONTEND_ORIGINS` – your public site origin
+- `FRONTEND_ORIGINS` – public site origins, for example `http://13.200.235.32,https://avipolypet.in,https://www.avipolypet.in`
 - `PORT`
 
 Use HTTPS in production so the admin cookie can be marked `Secure`.

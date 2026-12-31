@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const path = require('path');
 const fs = require('fs');
+const bcrypt = require('bcryptjs');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -28,6 +29,22 @@ const allowedOrigins = (process.env.FRONTEND_ORIGINS || 'http://localhost:5173')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+function requestHost(req) {
+  const forwarded = req.headers['x-forwarded-host'];
+  const hostHeader = Array.isArray(forwarded) ? forwarded[0] : forwarded || req.headers.host || '';
+  return String(hostHeader).split(',')[0].trim();
+}
+
+function isAllowedOrigin(origin, req) {
+  if (!origin) return true;
+  if (allowedOrigins.includes(origin)) return true;
+  try {
+    return new URL(origin).host === requestHost(req);
+  } catch {
+    return false;
+  }
+}
+
 app.set('trust proxy', 1);
 app.use(
   helmet({
@@ -35,17 +52,14 @@ app.use(
     contentSecurityPolicy: false,
   })
 );
-app.use(
+app.use((req, res, next) => {
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
-      return callback(null, false);
+      callback(null, isAllowedOrigin(origin, req));
     },
     credentials: true,
-  })
-);
+  })(req, res, next);
+});
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -78,7 +92,13 @@ app.use(errorHandler);
 
 async function start() {
   await ensureDataFiles();
-  const admin = await store.readAdmin();
+  let admin = await store.readAdmin();
+  if (!admin.passwordHash && process.env.ADMIN_PASSWORD) {
+    const username = process.env.ADMIN_USERNAME || admin.username || 'Atul';
+    const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);
+    admin = await store.writeAdmin({ username, passwordHash });
+    console.log(`Admin credentials initialised for username "${username}".`);
+  }
   if (!admin.passwordHash) {
     console.warn('Admin password hash is missing. Run: npm run setup-admin');
   }
