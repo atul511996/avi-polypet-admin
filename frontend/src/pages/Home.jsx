@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Boxes, CheckCircle2, Package, ShieldCheck, Truck, Users } from 'lucide-react'
 import Seo from '../components/Seo'
+import JsonLd from '../components/JsonLd'
+import { useSettings } from '../hooks/useSettings'
 import ProductCard from '../components/ProductCard'
 import Loading from '../components/Loading'
 import Directors from '../components/Directors'
@@ -24,6 +26,7 @@ const reasons = [
 ]
 
 export default function Home() {
+  const settings = useSettings()
   const [featured, setFeatured] = useState([])
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
@@ -40,9 +43,29 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="AVI Polypet Private Limited | Premium PET Packaging Solutions"
-        description="Manufacturer and wholesaler of high-quality PET jars and bottles designed for food storage, packaging, and commercial applications."
+        title={settings.seoTitle || 'AVI Polypet Private Limited | PET Jar & Bottle Manufacturer in Patna'}
+        description={settings.seoDescription || 'AVI Polypet Private Limited manufactures and wholesales PET jars and bottles for food packaging in Patna, Bihar.'}
         path="/"
+      />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'LocalBusiness',
+          name: settings.companyName || 'AVI Polypet Private Limited',
+          url: 'https://avipolypet.in/',
+          logo: 'https://avipolypet.in/images/logo.png',
+          image: 'https://avipolypet.in/images/logo.png',
+          telephone: '+91-8210035866',
+          email: settings.email || 'avipolypetpatna@gmail.com',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: settings.address,
+            addressLocality: 'Patna',
+            addressRegion: 'Bihar',
+            postalCode: '800007',
+            addressCountry: 'IN',
+          },
+        }}
       />
 
       <section className="bg-mist">
@@ -50,8 +73,11 @@ export default function Home() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange">Patna, Bihar</p>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight text-navy md:text-5xl">
-              Premium PET Packaging Solutions for Every Business
+              AVI Polypet Private Limited
             </h1>
+            <p className="mt-3 text-xl font-semibold text-navy/80">
+              Premium PET Packaging Solutions for Every Business
+            </p>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-600">
               Manufacturer and wholesaler of high-quality PET jars and bottles designed for food storage, packaging, and commercial applications.
             </p>

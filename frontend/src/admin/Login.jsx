@@ -31,7 +31,7 @@ export default function Login() {
 
   return (
     <div className="grid min-h-screen place-items-center bg-navy px-4">
-      <Seo title="Admin Login | AVI Polypet" description="Admin login for AVI Polypet catalog management." path="/admin/login" />
+      <Seo title="Admin Login | AVI Polypet" description="Admin login for AVI Polypet catalog management." path="/admin/login" noIndex />
       <form onSubmit={onSubmit} className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl">
         <img src="/images/logo.png" alt="AVI Polypet Private Limited logo" className="mb-4 h-16 w-16 rounded-full object-cover" />
         <p className="text-sm font-bold uppercase tracking-wide text-orange">Admin Panel</p>

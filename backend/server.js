@@ -16,6 +16,7 @@ const settingsRoutes = require('./routes/settings.routes');
 const categoryRoutes = require('./routes/category.routes');
 const enquiryRoutes = require('./routes/enquiry.routes');
 const adminRoutes = require('./routes/admin.routes');
+const { sitemap, robots } = require('./controllers/seo.controller');
 
 if (!process.env.JWT_SECRET) {
   console.error('JWT_SECRET is required. Copy backend/.env.example to backend/.env and set a strong secret.');
@@ -70,6 +71,8 @@ app.use('/uploads', express.static(UPLOADS_DIR, { fallthrough: false, index: fal
 app.get('/api/health', (_req, res) => {
   res.json({ success: true, message: 'AVI Polypet API is running' });
 });
+app.get('/sitemap.xml', sitemap);
+app.get('/robots.txt', robots);
 
 app.use('/api/admin', authRoutes);
 app.use('/api/admin', adminRoutes);

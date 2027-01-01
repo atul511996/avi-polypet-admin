@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { Boxes, FolderTree, LayoutDashboard, LogOut, Mail, Settings } from 'lucide-react'
+import Seo from '../components/Seo'
 import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../context/ToastContext'
 
@@ -24,6 +25,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-mist">
+      <Seo title="Admin | AVI Polypet" description="AVI Polypet admin panel." path="/admin" noIndex />
       <div className="mx-auto flex min-h-screen max-w-[1400px]">
         <aside className="hidden w-64 flex-col bg-navy p-5 text-white md:flex">
           <div className="flex items-center gap-3">

@@ -4,7 +4,7 @@ import Seo from '../components/Seo'
 export default function NotFound() {
   return (
     <>
-      <Seo title="Page not found | AVI Polypet" description="The requested page could not be found." path="/404" />
+      <Seo title="Page not found | AVI Polypet" description="The requested page could not be found." path="/404" noIndex />
       <section className="container-page py-24 text-center">
         <p className="text-sm font-bold uppercase tracking-wide text-orange">404</p>
         <h1 className="mt-3 text-4xl font-extrabold text-navy">Page not found</h1>
