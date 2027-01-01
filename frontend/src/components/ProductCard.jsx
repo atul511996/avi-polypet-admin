@@ -34,7 +34,7 @@ export default function ProductCard({ product }) {
         <div className="flex items-end justify-between">
           <div>
             <p className="text-xl font-extrabold text-navy">{formatPrice(product.price)}</p>
-            <p className="text-xs text-slate-400">Demo price · MOQ {product.minimumOrderQuantity}</p>
+            <p className="text-xs text-slate-400">MOQ {product.minimumOrderQuantity}</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-2 pt-1">

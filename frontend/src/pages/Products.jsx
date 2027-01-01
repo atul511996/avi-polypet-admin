@@ -56,7 +56,7 @@ export default function Products() {
         <div className="container-page">
           <h1 className="text-4xl font-extrabold text-navy">Product Catalog</h1>
           <p className="mt-3 max-w-2xl text-slate-600">
-            Explore active PET packaging products. Prices and ratings shown here are demonstration data.
+            Explore active PET packaging products and wholesale prices.
           </p>
         </div>
       </section>

@@ -89,7 +89,7 @@ export default function ProductDetail() {
             <p className="text-3xl font-extrabold text-navy">{formatPrice(product.price)}</p>
             {product.mrp ? <p className="text-sm text-slate-400 line-through">{formatPrice(product.mrp)}</p> : null}
           </div>
-          <p className="mt-1 text-sm text-slate-500">Demo price · Minimum order quantity: {product.minimumOrderQuantity}</p>
+          <p className="mt-1 text-sm text-slate-500">Minimum order quantity: {product.minimumOrderQuantity}</p>
 
           <dl className="mt-6 grid grid-cols-2 gap-3 text-sm">
             {[
