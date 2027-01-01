@@ -72,8 +72,8 @@ Vite proxies `/api` and `/uploads` to the backend during development.
 
 `npm run setup-admin` writes a bcrypt hash to `backend/config/admin.json`. The default local credentials from `.env.example` are:
 
-- **Username:** `Atul`
-- **Password:** `Golu@511996`
+- **Username:** `Alok`
+- **Password:** `Alok@#2027`
 
 Change `ADMIN_PASSWORD` and `JWT_SECRET` before any public deployment, then run `npm run setup-admin` again. Never store a plaintext password in `admin.json`.
 
@@ -81,7 +81,7 @@ To set a custom password:
 
 ```bash
 cd backend
-ADMIN_USERNAME=Atul ADMIN_PASSWORD="YourStrongPassword" npm run setup-admin
+ADMIN_USERNAME=Alok ADMIN_PASSWORD="YourStrongPassword" npm run setup-admin
 ```
 
 ## Demonstration catalog data

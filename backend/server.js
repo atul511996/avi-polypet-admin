@@ -94,7 +94,7 @@ async function start() {
   await ensureDataFiles();
   let admin = await store.readAdmin();
   if (!admin.passwordHash && process.env.ADMIN_PASSWORD) {
-    const username = process.env.ADMIN_USERNAME || admin.username || 'Atul';
+    const username = process.env.ADMIN_USERNAME || admin.username || 'Alok';
     const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);
     admin = await store.writeAdmin({ username, passwordHash });
     console.log(`Admin credentials initialised for username "${username}".`);

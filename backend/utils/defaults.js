@@ -293,7 +293,7 @@ const defaultSettings = {
 const defaultEnquiries = [];
 
 const defaultAdmin = {
-  username: 'Atul',
+  username: 'Alok',
   passwordHash: '',
 };
 
