@@ -39,12 +39,12 @@ export default function About() {
           </dl>
         </div>
       </section>
-      <section className="container-page py-14">
-        <h2 className="text-2xl font-extrabold text-navy">Directors</h2>
-        <p className="mt-2 max-w-2xl text-slate-600">
+      <section className="container-page py-12">
+        <h2 className="text-center text-2xl font-extrabold text-navy">Directors</h2>
+        <p className="mx-auto mt-2 max-w-2xl text-center text-slate-600">
           AVI Polypet Private Limited is led by directors Priyadarshani Alok and Alok Kumar Sinha.
         </p>
-        <div className="mt-8">
+        <div className="mt-6">
           <Directors />
         </div>
       </section>

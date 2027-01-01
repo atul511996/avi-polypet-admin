@@ -133,11 +133,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-mist py-16">
+      <section className="bg-mist py-12">
         <div className="container-page">
-          <p className="text-sm font-bold uppercase tracking-wide text-orange">Leadership</p>
-          <h2 className="mt-2 text-3xl font-extrabold text-navy">Directors</h2>
-          <div className="mt-8">
+          <p className="text-center text-sm font-bold uppercase tracking-wide text-orange">Leadership</p>
+          <h2 className="mt-2 text-center text-2xl font-extrabold text-navy">Directors</h2>
+          <div className="mt-6">
             <Directors />
           </div>
         </div>
